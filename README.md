@@ -1,7 +1,7 @@
 
 # Ironfield
 
-A code-only Android tactical battlefield prototype.
+A  code-only Android tactical battlefield prototype.
 
 ## Features
 
