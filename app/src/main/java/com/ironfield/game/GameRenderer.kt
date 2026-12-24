@@ -21,11 +21,9 @@ class GameRenderer {
     private val groundDots = mutableListOf<Decoration>()
 
     fun prepare(world: GameWorld) {
-
         groundDots.clear()
 
         repeat(850) {
-
             groundDots.add(
                 Decoration(
                     x = random.nextFloat() * world.width,
@@ -38,11 +36,7 @@ class GameRenderer {
         }
     }
 
-    fun drawWorld(
-        canvas: Canvas,
-        world: GameWorld
-    ) {
-
+    fun drawWorld(canvas: Canvas, world: GameWorld) {
         drawGround(canvas, world)
         drawRoads(canvas, world)
         drawDecorations(canvas, world)
@@ -51,16 +45,10 @@ class GameRenderer {
         drawVignette(canvas, world)
     }
 
-    private fun drawGround(
-        canvas: Canvas,
-        world: GameWorld
-    ) {
-
+    private fun drawGround(canvas: Canvas, world: GameWorld) {
         paint.shader = LinearGradient(
-            0f,
-            0f,
-            world.width,
-            world.height,
+            0f, 0f,
+            world.width, world.height,
             intArrayOf(
                 Color.rgb(88, 119, 78),
                 Color.rgb(67, 99, 68),
@@ -70,95 +58,43 @@ class GameRenderer {
             Shader.TileMode.CLAMP
         )
 
-        canvas.drawRect(
-            0f,
-            0f,
-            world.width,
-            world.height,
-            paint
-        )
-
+        canvas.drawRect(0f, 0f, world.width, world.height, paint)
         paint.shader = null
 
         groundDots.forEach {
-
             paint.color =
                 if (it.shade > 0.5f) {
-                    0x267D9A61
+                    0x267D9A61.toInt()
                 } else {
-                    0x1C263E2D
+                    0x1C263E2D.toInt()
                 }
 
-            canvas.drawCircle(
-                it.x,
-                it.y,
-                it.size,
-                paint
-            )
+            canvas.drawCircle(it.x, it.y, it.size, paint)
         }
     }
 
-    private fun drawRoads(
-        canvas: Canvas,
-        world: GameWorld
-    ) {
-
+    private fun drawRoads(canvas: Canvas, world: GameWorld) {
         paint.color = Color.rgb(133, 119, 91)
 
-        canvas.drawRect(
-            0f, 454f,
-            world.width, 546f,
-            paint
-        )
+        canvas.drawRect(0f, 454f, world.width, 546f, paint)
+        canvas.drawRect(754f, 0f, 846f, world.height, paint)
 
-        canvas.drawRect(
-            754f, 0f,
-            846f, world.height,
-            paint
-        )
+        paint.color = 0x22F4E2B8.toInt()
 
-        paint.color = 0x22F4E2B8
+        canvas.drawRect(0f, 454f, world.width, 460f, paint)
+        canvas.drawRect(754f, 0f, 760f, world.height, paint)
 
-        canvas.drawRect(
-            0f, 454f,
-            world.width, 460f,
-            paint
-        )
+        paint.color = 0x3043372A.toInt()
 
-        canvas.drawRect(
-            754f, 0f,
-            760f, world.height,
-            paint
-        )
-
-        paint.color = 0x3043372A
-
-        canvas.drawRect(
-            0f, 546f,
-            world.width, 553f,
-            paint
-        )
-
-        canvas.drawRect(
-            846f, 0f,
-            853f, world.height,
-            paint
-        )
+        canvas.drawRect(0f, 546f, world.width, 553f, paint)
+        canvas.drawRect(846f, 0f, 853f, world.height, paint)
     }
 
-    private fun drawDecorations(
-        canvas: Canvas,
-        world: GameWorld
-    ) {
-
+    private fun drawDecorations(canvas: Canvas, world: GameWorld) {
         world.decorations.forEach { d ->
-
             when (d.type) {
-
                 0 -> drawTree(canvas, d)
-
                 1 -> drawRock(canvas, d)
-
                 else -> drawBush(canvas, d)
             }
         }
@@ -168,12 +104,8 @@ class GameRenderer {
         drawBuilding(canvas, 1080f, 180f, 72f, 58f)
     }
 
-    private fun drawTree(
-        canvas: Canvas,
-        d: Decoration
-    ) {
-
-        paint.color = 0x55302B20
+    private fun drawTree(canvas: Canvas, d: Decoration) {
+        paint.color = 0x55302B20.toInt()
 
         canvas.drawOval(
             d.x - d.size * 0.65f,
@@ -202,15 +134,9 @@ class GameRenderer {
                 Color.rgb(57, 105, 61)
             }
 
-        canvas.drawCircle(
-            d.x,
-            d.y - d.size * 0.25f,
-            d.size,
-            paint
-        )
+        canvas.drawCircle(d.x, d.y - d.size * 0.25f, d.size, paint)
 
-        paint.color = 0x553E7847
-
+        paint.color = 0x553E7847.toInt()
         canvas.drawCircle(
             d.x - d.size * 0.25f,
             d.y - d.size * 0.5f,
@@ -218,8 +144,7 @@ class GameRenderer {
             paint
         )
 
-        paint.color = 0x335E9A61
-
+        paint.color = 0x335E9A61.toInt()
         canvas.drawCircle(
             d.x + d.size * 0.3f,
             d.y - d.size * 0.3f,
@@ -228,12 +153,8 @@ class GameRenderer {
         )
     }
 
-    private fun drawRock(
-        canvas: Canvas,
-        d: Decoration
-    ) {
-
-        paint.color = 0x55302B20
+    private fun drawRock(canvas: Canvas, d: Decoration) {
+        paint.color = 0x55302B20.toInt()
 
         canvas.drawOval(
             d.x - d.size,
@@ -264,12 +185,8 @@ class GameRenderer {
         paint.shader = null
     }
 
-    private fun drawBush(
-        canvas: Canvas,
-        d: Decoration
-    ) {
-
-        paint.color = 0x55302B20
+    private fun drawBush(canvas: Canvas, d: Decoration) {
+        paint.color = 0x55302B20.toInt()
 
         canvas.drawOval(
             d.x - d.size,
@@ -281,26 +198,9 @@ class GameRenderer {
 
         paint.color = Color.rgb(57, 91, 52)
 
-        canvas.drawCircle(
-            d.x,
-            d.y,
-            d.size * 0.65f,
-            paint
-        )
-
-        canvas.drawCircle(
-            d.x - d.size * 0.35f,
-            d.y + 2f,
-            d.size * 0.45f,
-            paint
-        )
-
-        canvas.drawCircle(
-            d.x + d.size * 0.35f,
-            d.y + 2f,
-            d.size * 0.42f,
-            paint
-        )
+        canvas.drawCircle(d.x, d.y, d.size * 0.65f, paint)
+        canvas.drawCircle(d.x - d.size * 0.35f, d.y + 2f, d.size * 0.45f, paint)
+        canvas.drawCircle(d.x + d.size * 0.35f, d.y + 2f, d.size * 0.42f, paint)
     }
 
     private fun drawBuilding(
@@ -310,8 +210,7 @@ class GameRenderer {
         width: Float,
         height: Float
     ) {
-
-        paint.color = 0x55302920
+        paint.color = 0x55302920.toInt()
 
         canvas.drawRoundRect(
             x - 5f,
@@ -324,24 +223,10 @@ class GameRenderer {
         )
 
         paint.color = Color.rgb(112, 105, 88)
-
-        canvas.drawRect(
-            x,
-            y,
-            x + width,
-            y + height,
-            paint
-        )
+        canvas.drawRect(x, y, x + width, y + height, paint)
 
         paint.color = Color.rgb(151, 139, 111)
-
-        canvas.drawRect(
-            x + 5f,
-            y + 5f,
-            x + width - 5f,
-            y + 12f,
-            paint
-        )
+        canvas.drawRect(x + 5f, y + 5f, x + width - 5f, y + 12f, paint)
 
         paint.color = Color.rgb(65, 69, 61)
 
@@ -362,31 +247,24 @@ class GameRenderer {
         )
     }
 
-    private fun drawObjective(
-        canvas: Canvas,
-        world: GameWorld
-    ) {
-
+    private fun drawObjective(canvas: Canvas, world: GameWorld) {
         val x = world.objectiveX
         val y = world.objectiveY
 
-        paint.color = 0x44332A1C
-
+        paint.color = 0x44332A1C.toInt()
         canvas.drawCircle(x, y + 8f, 91f, paint)
 
-        paint.color = 0x337CE2C0
-
+        paint.color = 0x337CE2C0.toInt()
         canvas.drawCircle(x, y, 82f, paint)
 
         paint.style = Paint.Style.STROKE
         paint.strokeWidth = 5f
-        paint.color = 0xAAE6D8A5
+        paint.color = 0xAAE6D8A5.toInt()
 
         canvas.drawCircle(x, y, 70f, paint)
 
         paint.style = Paint.Style.FILL
         paint.color = Color.rgb(223, 210, 166)
-
         canvas.drawCircle(x, y, 7f, paint)
 
         paint.color = Color.rgb(241, 230, 194)
@@ -411,13 +289,8 @@ class GameRenderer {
         canvas.drawPath(flag, paint)
     }
 
-    private fun drawUnits(
-        canvas: Canvas,
-        world: GameWorld
-    ) {
-
+    private fun drawUnits(canvas: Canvas, world: GameWorld) {
         world.units.forEach { unit ->
-
             val blue = unit.team == Team.BLUE
 
             val main =
@@ -430,8 +303,7 @@ class GameRenderer {
 
             val bob = sin(unit.phase) * 1.5f
 
-            // Ground shadow
-            paint.color = 0x66302A20
+            paint.color = 0x66302A20.toInt()
 
             canvas.drawOval(
                 unit.x - 12f,
@@ -441,7 +313,6 @@ class GameRenderer {
                 paint
             )
 
-            // Body
             paint.color = dark
 
             canvas.drawRoundRect(
@@ -454,17 +325,9 @@ class GameRenderer {
                 paint
             )
 
-            // Main body color
             paint.color = main
+            canvas.drawCircle(unit.x, unit.y - 2f + bob, 7f, paint)
 
-            canvas.drawCircle(
-                unit.x,
-                unit.y - 2f + bob,
-                7f,
-                paint
-            )
-
-            // Helmet highlight
             paint.color =
                 if (blue) 0xFFB8DDF0.toInt()
                 else 0xFFF0C1A9.toInt()
@@ -488,7 +351,6 @@ class GameRenderer {
                 paint
             )
 
-            // Energy indicator
             paint.color = 0xAA18211D.toInt()
 
             canvas.drawRoundRect(
@@ -517,31 +379,20 @@ class GameRenderer {
         }
     }
 
-    private fun drawVignette(
-        canvas: Canvas,
-        world: GameWorld
-    ) {
-
+    private fun drawVignette(canvas: Canvas, world: GameWorld) {
         paint.shader = RadialGradient(
             world.width / 2f,
             world.height / 2f,
             world.width * 0.72f,
             intArrayOf(
                 Color.TRANSPARENT,
-                0x330D1716
+                0x330D1716.toInt()
             ),
             null,
             Shader.TileMode.CLAMP
         )
 
-        canvas.drawRect(
-            0f,
-            0f,
-            world.width,
-            world.height,
-            paint
-        )
-
+        canvas.drawRect(0f, 0f, world.width, world.height, paint)
         paint.shader = null
     }
 
@@ -552,7 +403,6 @@ class GameRenderer {
         world: GameWorld,
         density: Float
     ) {
-
         val pad = 14f * density
 
         paint.color = 0xCC17211F.toInt()
@@ -594,7 +444,6 @@ class GameRenderer {
             textPaint
         )
 
-        // Capture progress
         val barW = 180f * density
         val barY = height - 24f * density
 
@@ -648,16 +497,9 @@ class GameRenderer {
         )
 
         if (world.winner != null) {
-
             paint.color = 0xBB101817.toInt()
 
-            canvas.drawRect(
-                0f,
-                0f,
-                width,
-                height,
-                paint
-            )
+            canvas.drawRect(0f, 0f, width, height, paint)
 
             textPaint.textSize = 28f * density
             textPaint.color = Color.WHITE
